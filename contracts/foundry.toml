@@ -2,7 +2,7 @@
 bytecode_hash = "none"
 evm_version = "cancun"
 ffi = true
-fs_permissions = [{access = "read-write", path = ".forge-snapshots/"}]
+fs_permissions = [{access = "read-write", path = ".forge-snapshots/"}, {access = "read-write", path = "../config"}]
 libs = ["lib"]
 out = "out"
 solc_version = "0.8.30"
@@ -12,3 +12,7 @@ via_ir = false
 [lint]
 exclude_lints = ["screaming-snake-case-immutable", "screaming-snake-case-const"]
 lint_on_build = false
+
+# Sepolia RPC comes from contracts/.env (SEPOLIA_RPC_URL). `forge script ... --rpc-url sepolia`
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"

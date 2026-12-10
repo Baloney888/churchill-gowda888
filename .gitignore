@@ -21,3 +21,5 @@ frontend/.vercel
 # ---- OS / editors ----
 .DS_Store
 .idea/
+config/*.fork.json
+contracts/broadcast/**/*.lock
