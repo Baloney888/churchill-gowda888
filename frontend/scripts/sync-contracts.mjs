@@ -26,10 +26,19 @@ const artifact = (file, name) => {
   return JSON.parse(readFileSync(p, "utf8")).abi;
 };
 
+// Keep every event and error (needed to decode logs and revert reasons), but only the
+// functions the website calls. Keeps the bundle small.
+const pick = (abi, functions) =>
+  abi.filter((x) => x.type === "event" || x.type === "error" || (x.type === "function" && functions.includes(x.name)));
+
 const abis = {
-  swapPointsHookAbi: artifact("SwapPointsHook.sol", "SwapPointsHook"),
-  faucetTokenAbi: artifact("FaucetToken.sol", "FaucetToken"),
-  poolSwapTestAbi: artifact("PoolSwapTest.sol", "PoolSwapTest"),
+  swapPointsHookAbi: pick(artifact("SwapPointsHook.sol", "SwapPointsHook"), [
+    "getAllUsers", "getUserStats", "getTotalSwaps", "getUserCount", "totalVolume",
+  ]),
+  faucetTokenAbi: pick(artifact("FaucetToken.sol", "FaucetToken"), [
+    "balanceOf", "allowance", "approve", "faucet", "nextClaimAt",
+  ]),
+  poolSwapTestAbi: pick(artifact("PoolSwapTest.sol", "PoolSwapTest"), ["swap"]),
   // Only the Swap event of the PoolManager (used to show which token was sold in the activity feed)
   poolManagerSwapEventAbi: artifact("IPoolManager.sol", "IPoolManager").filter(
     (x) => x.type === "event" && x.name === "Swap",
