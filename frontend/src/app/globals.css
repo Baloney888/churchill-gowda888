@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/jetbrains-mono/400.css";
+
+/* Design tokens. One accent (brass gold) on a deep navy base. */
+@theme {
+  --color-ink: #0f1424;      /* page background */
+  --color-panel: #161c30;    /* raised surfaces */
+  --color-panel-2: #1c2440;  /* inputs, hover */
+  --color-line: #262e48;     /* borders */
+  --color-text: #e8eaf2;
+  --color-muted: #8d94ad;
+  --color-gold: #f4b740;     /* the accent: points, primary actions */
+  --color-gold-soft: #f4b74026;
+  --color-danger: #f0716b;
+  --color-ok: #6fd3a0;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Numbers line up in tables and stats */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-panel-2) 25%, #232c4c 50%, var(--color-panel-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 6px;
+}
+
+/* A newly arrived row glows gold once */
+@keyframes arrive {
+  from { background-color: var(--color-gold-soft); }
+  to { background-color: transparent; }
+}
+.arrive {
+  animation: arrive 2.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Hero flow diagram: User -> Router -> PoolManager -> Hook ----------
+   One 5s loop. A token travels each connector in turn (0-60%), then the hook lights up (60-100%). */
+.flow-connector { position: relative; }
+.flow-connector::before {          /* the track */
+  content: ""; position: absolute; background: var(--color-line);
+  left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%);
+}
+.flow-dot {
+  position: absolute; left: 50%; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 999px; background: var(--color-gold); box-shadow: 0 0 0 4px var(--color-gold-soft);
+  opacity: 0; animation: 5s linear infinite;
+}
+.flow-dot-1 { animation-name: flow-v-1; }
+.flow-dot-2 { animation-name: flow-v-2; }
+.flow-dot-3 { animation-name: flow-v-3; }
+@keyframes flow-v-1 { 0% { top: 0; opacity: 1 } 20% { top: 100%; opacity: 1 } 20.1%, 100% { opacity: 0 } }
+@keyframes flow-v-2 { 0%, 19.9% { opacity: 0 } 20% { top: 0; opacity: 1 } 40% { top: 100%; opacity: 1 } 40.1%, 100% { opacity: 0 } }
+@keyframes flow-v-3 { 0%, 39.9% { opacity: 0 } 40% { top: 0; opacity: 1 } 60% { top: 100%; opacity: 1 } 60.1%, 100% { opacity: 0 } }
+
+@media (min-width: 768px) {
+  .flow-connector::before { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; transform: translateY(-50%); }
+  .flow-dot { top: 50%; left: 0; }
+  .flow-dot-1 { animation-name: flow-h-1; }
+  .flow-dot-2 { animation-name: flow-h-2; }
+  .flow-dot-3 { animation-name: flow-h-3; }
+}
+@keyframes flow-h-1 { 0% { left: 0; opacity: 1 } 20% { left: 100%; opacity: 1 } 20.1%, 100% { opacity: 0 } }
+@keyframes flow-h-2 { 0%, 19.9% { opacity: 0 } 20% { left: 0; opacity: 1 } 40% { left: 100%; opacity: 1 } 40.1%, 100% { opacity: 0 } }
+@keyframes flow-h-3 { 0%, 39.9% { opacity: 0 } 40% { left: 0; opacity: 1 } 60% { left: 100%; opacity: 1 } 60.1%, 100% { opacity: 0 } }
+
+.flow-node-active { animation: flow-node 5s linear infinite; }
+@keyframes flow-node {
+  0%, 59% { border-color: var(--color-line); box-shadow: none; }
+  62%, 92% { border-color: var(--color-gold); box-shadow: 0 0 0 6px var(--color-gold-soft); }
+  100% { border-color: var(--color-line); box-shadow: none; }
+}
+.flow-points { animation: flow-points 5s ease-out infinite; }
+@keyframes flow-points {
+  0%, 60% { opacity: 0; transform: translateY(6px) scale(.9); }
+  66%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dot { display: none; }
+  .flow-node-active { border-color: var(--color-gold); }
+  .flow-points { opacity: 1; transform: none; }
+}

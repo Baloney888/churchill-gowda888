@@ -1,0 +1,25 @@
+{
+  "_comment": "Single source of truth for addresses. Read by contracts/script/*.s.sol and by frontend/src/config. The 'uniswap' block is copied from the OFFICIAL Uniswap v4 deployments page (Sepolia: 11155111 section). Do not edit by hand unless Uniswap updates that page. The 'swappoints' block is filled in by our own deploy scripts in phase 3.",
+  "_source": "https://docs.uniswap.org/contracts/v4/deployments (page source: https://github.com/Uniswap/docs/blob/aba1af90d5b85ac6b088c0c891f066460c3ba48f/content/protocols/v4/deployments.mdx, read 2026-12-10)",
+  "chainId": 11155111,
+  "uniswap": {
+    "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "poolSwapTest": "0x9B6b46e2c869aa39918Db7f52f5557FE577B6eEe",
+    "poolModifyLiquidityTest": "0x0C478023803a644c94c4CE1C1e7b9A087e411B0A",
+    "positionManager": "0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4",
+    "stateView": "0xE1Dd9c3fA50EDB962E442f60DfBc432e24537E4C",
+    "quoter": "0x68aFa8b853cAa7a2D40B0F6AEE5C4DbC147C8244",
+    "universalRouter": "0x3A9D48AB9751398BbFa63ad67599Bb04e4BdF98b",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+  },
+  "_create2FactoryNote": "Deterministic CREATE2 deployer used by forge for `new X{salt: ...}()` (Foundry's CREATE2_FACTORY constant). Not a Uniswap contract.",
+  "create2Factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+  "swappoints": {
+    "testUSD": "",
+    "testGold": "",
+    "hook": "",
+    "poolFee": 3000,
+    "poolTickSpacing": 60,
+    "deployBlock": 0
+  }
+}
