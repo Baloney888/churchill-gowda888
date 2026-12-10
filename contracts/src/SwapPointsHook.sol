@@ -97,6 +97,7 @@ contract SwapPointsHook is BaseHook {
     /// @param _tickSpacing Tick spacing of the rewarded pool (e.g. 60).
     constructor(IPoolManager _poolManager, address tokenA, address tokenB, uint24 _fee, int24 _tickSpacing)
         BaseHook(_poolManager) // BaseHook also checks that this contract's address has the right hook flags
+
     {
         // Uniswap always orders a pool's tokens by address: currency0 < currency1.
         (address t0, address t1) = tokenA < tokenB ? (tokenA, tokenB) : (tokenB, tokenA);
