@@ -12,13 +12,14 @@ A web app lets anyone connect MetaMask, claim free test tokens, swap, and watch 
 **Nothing is simulated.** Every number on the site is read from the contracts or from their events on Sepolia.
 
 <!-- DEPLOYMENT:START -->
-**Status:** contracts not deployed yet. Run `contracts/deploy.sh` (see [Deploy the contracts](#deploy-the-contracts)).
+**Try it:** _VERCEL_URL_ (MetaMask on Sepolia). Contracts and addresses: [Deployed on Sepolia](#deployed-on-sepolia).
 <!-- DEPLOYMENT:END -->
 
 ---
 
 ## Contents
 
+0. [Deployed on Sepolia](#deployed-on-sepolia)
 1. [Architecture](#architecture)
 2. [How the hook works](#how-the-hook-works)
 3. [Who is the user? (`hookData`)](#who-is-the-user-hookdata)
@@ -30,6 +31,31 @@ A web app lets anyone connect MetaMask, claim free test tokens, swap, and watch 
 9. [Deploy the frontend to Vercel](#deploy-the-frontend-to-vercel)
 10. [Where the website's data comes from](#where-the-websites-data-comes-from)
 11. [Known limitations](#known-limitations)
+
+## Deployed on Sepolia
+
+**Live site:** _VERCEL_URL_
+
+| Contract | Address (Blockscout, verified) | Etherscan | Notes |
+|---|---|---|---|
+| SwapPointsHook | [`0x19F59BB824A1f666B334E456636EcA18b1080040`](https://eth-sepolia.blockscout.com/address/0x19F59BB824A1f666B334E456636EcA18b1080040?tab=contract) | [Etherscan](https://sepolia.etherscan.io/address/0x19F59BB824A1f666B334E456636EcA18b1080040#code) | Address ends in `0x0040` = AFTER_SWAP_FLAG only |
+| Test USD (TUSD) | [`0x951b3CBe3F4A6D9E95F7214a7B6CB43B47A3AE4a`](https://eth-sepolia.blockscout.com/address/0x951b3CBe3F4A6D9E95F7214a7B6CB43B47A3AE4a?tab=contract) | [Etherscan](https://sepolia.etherscan.io/address/0x951b3CBe3F4A6D9E95F7214a7B6CB43B47A3AE4a#code) | FaucetToken, 1,000 per claim per 24 h |
+| Test Gold (TGLD) | [`0x25C317018141Ba72Cb041410bb110368162A7C4e`](https://eth-sepolia.blockscout.com/address/0x25C317018141Ba72Cb041410bb110368162A7C4e?tab=contract) | [Etherscan](https://sepolia.etherscan.io/address/0x25C317018141Ba72Cb041410bb110368162A7C4e#code) | FaucetToken, 1,000 per claim per 24 h |
+| PoolManager (Uniswap) | [`0xE03A1074c86CFeDd5C142C4F04F1a1536e203543`](https://eth-sepolia.blockscout.com/address/0xE03A1074c86CFeDd5C142C4F04F1a1536e203543?tab=contract) | [Etherscan](https://sepolia.etherscan.io/address/0xE03A1074c86CFeDd5C142C4F04F1a1536e203543#code) | Official |
+| PoolSwapTest (Uniswap) | [`0x9B6b46e2c869aa39918Db7f52f5557FE577B6eEe`](https://eth-sepolia.blockscout.com/address/0x9B6b46e2c869aa39918Db7f52f5557FE577B6eEe?tab=contract) | [Etherscan](https://sepolia.etherscan.io/address/0x9B6b46e2c869aa39918Db7f52f5557FE577B6eEe#code) | Official router used by the site |
+| PositionManager (Uniswap) | [`0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4`](https://eth-sepolia.blockscout.com/address/0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4?tab=contract) | [Etherscan](https://sepolia.etherscan.io/address/0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4#code) | Official, used to add liquidity |
+
+- **Pool:** TUSD/TGLD, fee 0.30% (`3000`), tick spacing `60`, hook = SwapPointsHook.
+  Pool id `0xcf2e2f42110c6019e959d34fdfc84503f7c131f3fe51bb4cb92c66a84e92e8b8`. Started at a 1:1 price with 100,000 of each token as full-range liquidity
+  (LP NFT #43083). Nobody holds TUSD or TGLD except the pool until people use the faucet.
+- **Deployed at block** [12307187](https://eth-sepolia.blockscout.com/block/12307187). Hook CREATE2 salt `0x000000000000000000000000000000000000000000000000000000000000bfd4`.
+- **Source code verified** on Blockscout and Sourcify (exact match), so anyone can read it on the explorer.
+- Deployment transactions:
+  - Deploy TUSD: [`0x058319ba…`](https://eth-sepolia.blockscout.com/tx/0x058319ba9ff5bf9aee5f7dcb29a18d169266d4667c0ad5ea27ece248207f4076)
+  - Deploy TGLD: [`0x346ba90c…`](https://eth-sepolia.blockscout.com/tx/0x346ba90cf2da4c5bade64c94a0f937d5679964fb871258efb390bd2801eeafdd)
+  - Deploy hook (CREATE2, mined salt): [`0x029d0048…`](https://eth-sepolia.blockscout.com/tx/0x029d0048bb66237c79c925dc5f468cf59c2e5193538aaa328a5547abd45626c7)
+  - Initialize pool at 1:1: [`0x6aa7095f…`](https://eth-sepolia.blockscout.com/tx/0x6aa7095f736678149da025b87c87c1080f201c6d3cd75bac9cd41dad1d5e3a7c)
+  - Add 100,000 TUSD + 100,000 TGLD liquidity: [`0xa93d9b3b…`](https://eth-sepolia.blockscout.com/tx/0xa93d9b3b1143e43bef725ee38777bca6cd0a9f88820c80669e9b3bb48de9a3e6)
 
 ---
 

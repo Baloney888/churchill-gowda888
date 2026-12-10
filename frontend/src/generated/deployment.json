@@ -15,11 +15,14 @@
   "_create2FactoryNote": "Deterministic CREATE2 deployer used by forge for `new X{salt: ...}()` (Foundry's CREATE2_FACTORY constant). Not a Uniswap contract.",
   "create2Factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
   "swappoints": {
-    "testUSD": "",
-    "testGold": "",
-    "hook": "",
+    "testUSD": "0x951b3CBe3F4A6D9E95F7214a7B6CB43B47A3AE4a",
+    "testGold": "0x25C317018141Ba72Cb041410bb110368162A7C4e",
+    "hook": "0x19F59BB824A1f666B334E456636EcA18b1080040",
     "poolFee": 3000,
     "poolTickSpacing": 60,
-    "deployBlock": 0
+    "deployBlock": 12307187,
+    "hookSalt": "0x000000000000000000000000000000000000000000000000000000000000bfd4",
+    "poolId": "0xcf2e2f42110c6019e959d34fdfc84503f7c131f3fe51bb4cb92c66a84e92e8b8",
+    "liquidityTokenId": 43083
   }
 }
