@@ -12,7 +12,7 @@ A web app lets anyone connect MetaMask, claim free test tokens, swap, and watch 
 **Nothing is simulated.** Every number on the site is read from the contracts or from their events on Sepolia.
 
 <!-- DEPLOYMENT:START -->
-**Try it:** _VERCEL_URL_ (MetaMask on Sepolia). Contracts and addresses: [Deployed on Sepolia](#deployed-on-sepolia).
+**Try it:** deploy the site with one of the two free options in [Deploy the frontend](#deploy-the-frontend-to-vercel) (MetaMask on Sepolia). Contracts and addresses: [Deployed on Sepolia](#deployed-on-sepolia).
 <!-- DEPLOYMENT:END -->
 
 ---
@@ -34,7 +34,7 @@ A web app lets anyone connect MetaMask, claim free test tokens, swap, and watch 
 
 ## Deployed on Sepolia
 
-**Live site:** _VERCEL_URL_
+**Live site:** add your Vercel or Netlify link here after deploying.
 
 | Contract | Address (Blockscout, verified) | Etherscan | Notes |
 |---|---|---|---|
@@ -309,6 +309,11 @@ Open http://localhost:3000. Optional settings are listed in [`frontend/.env.exam
 5. Click **Deploy**. Every later push to `main` redeploys automatically.
 
 The frontend needs no server and no secrets: addresses and ABIs are committed in `frontend/src/generated/`.
+
+**No-Git option (Netlify Drop, free).** The site is a static export (`output: "export"` in `next.config.ts`),
+so `npm run build` in `frontend/` writes plain HTML/JS files to `frontend/out/`. Drag that `out` folder onto
+[app.netlify.com/drop](https://app.netlify.com/drop) and Netlify gives you a public link in seconds.
+Sign in (free) to keep the site online; anonymous drops expire.
 
 ---
 
