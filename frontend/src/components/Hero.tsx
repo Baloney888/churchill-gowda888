@@ -43,9 +43,10 @@ export function Hero({ latest }: { latest: Activity | null }) {
                 <span className="num text-sm text-muted">{i + 1}</span>
                 <h2 className="mt-1 text-lg font-semibold">{step.title}</h2>
                 <p className="mt-1.5 text-sm text-muted">{step.body}</p>
+                {/* Shows the points from the latest real swap; just "+points" before the first swap. */}
                 {i === 3 && (
                   <span className="flow-points num absolute -top-3 right-4 rounded-full bg-gold px-3 py-1 text-sm font-bold text-ink">
-                    +{last ? formatInt(last.pointsEarned) : "35"} points
+                    +{last ? `${formatInt(last.pointsEarned)} ` : ""}points
                   </span>
                 )}
               </li>
@@ -65,7 +66,7 @@ export function Hero({ latest }: { latest: Activity | null }) {
               {last.timestamp && <>, {timeAgo(last.timestamp)}</>}.
             </>
           ) : (
-            <>Example: selling 25.5 TUSD earns 10 points for the swap plus 25 for the volume.</>
+            <>Each swap earns 10 points, plus 1 point for every whole token sold.</>
           )}
         </figcaption>
       </figure>
@@ -86,9 +87,12 @@ function Totals() {
   if (data.swaps === 0n) return <p className="mt-6 text-muted">No swaps recorded yet. Yours can be the first.</p>;
   return (
     <p className="num mt-6 text-muted">
-      So far the hook has recorded <strong className="text-text">{formatInt(data.swaps)} swaps</strong> from{" "}
-      <strong className="text-text">{formatInt(data.users)} wallets</strong>, with{" "}
-      <strong className="text-text">{formatToken(data.volume, 0)} tokens</strong> traded.
+      So far the hook has recorded <strong className="text-text">{plural(data.swaps, "swap")}</strong> from{" "}
+      <strong className="text-text">{plural(data.users, "wallet")}</strong>, with{" "}
+      <strong className="text-text">{formatToken(data.volume, 2)} tokens</strong> sold into the pool.
     </p>
   );
 }
+
+/** 1 -> "1 swap", 3 -> "3 swaps" */
+const plural = (n: bigint, word: string) => `${formatInt(n)} ${word}${n === 1n ? "" : "s"}`;
