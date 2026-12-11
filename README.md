@@ -304,7 +304,7 @@ Open http://localhost:3000. Optional settings are listed in [`frontend/.env.exam
 
 1. Push this repository to GitHub.
 2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository.
-3. Set **Root Directory** to `frontend`. Vercel detects Next.js; keep the default build settings.
+3. Leave every setting as it is. The root `vercel.json` tells Vercel to build `frontend/` and serve `frontend/out`.
 4. Optional environment variables: `NEXT_PUBLIC_SEPOLIA_RPC_URL`, `NEXT_PUBLIC_EXPLORER`.
 5. Click **Deploy**. Every later push to `main` redeploys automatically.
 
