@@ -24,3 +24,4 @@ frontend/.vercel
 config/*.fork.json
 contracts/broadcast/**/*.lock
 deliver/
+/out/
